@@ -1,62 +1,32 @@
-const prayers=[['Fajr','Fajr'],['Dhuhr','Dhuhr'],['Asr','Asr'],['Maghrib','Maghrib'],['Isha','Isha']];
-const monthNames=['Janaayo','Febraayo','Maarso','Abriil','Maajo','Juun','Luuliyo','Agoosto','Sebteembar','Oktoobar','Nofeembar','Diseembar'];
+const prayerOrder=[["Fajr","Fajr"],["Dhuhr","Dhuhr"],["Asr","Asr"],["Maghrib","Maghrib"],["Isha","Isha"]];
+const monthNames=["Janaayo","Febraayo","Maarso","Abriil","Maajo","Juun","Luuliyo","Agoosto","Sebteembar","Oktoobar","Nofeembar","Diseembar"];
 let schedule=[];
-let selectedMonth='';
-fetch('./data.json').then(r=>{if(!r.ok)throw new Error('data.json lama helin');return r.json()}).then(data=>{
-  schedule=Array.isArray(data)?data:[];
-  schedule.sort((a,b)=>a.date.localeCompare(b.date));
-  if(!schedule.length)throw new Error('Jadwalku waa madhan yahay');
-  const available=[...new Set(schedule.map(x=>x.date.slice(0,7)))];
-  const todayKey=dateKey(new Date()).slice(0,7);
-  selectedMonth=available.includes(todayKey)?todayKey:available[0];
-  const select=document.getElementById('monthSelect');
-  select.innerHTML=available.map(key=>{const [y,m]=key.split('-').map(Number);return `<option value="${key}">${monthNames[m-1]} ${y}</option>`}).join('');
-  select.value=selectedMonth;
-  select.addEventListener('change',()=>{selectedMonth=select.value;renderMonth()});
-  render();
-  setInterval(renderNext,1000);
-}).catch(err=>{
-  document.getElementById('todayGrid').textContent='Jadwalka lama soo dejin karin.';
-  document.getElementById('countdown').textContent=err.message;
-});
-function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function monthLabel(key){const [y,m]=key.split('-').map(Number);return `${monthNames[m-1]} ${y}`}
-function render(){
-  const now=new Date();
-  const today=schedule.find(x=>x.date===dateKey(now));
-  document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
-  document.getElementById('todayGrid').innerHTML=today
-    ?prayers.map(([key,label])=>`<div class="prayer"><span>${label}</span><strong>${today.times[key]}</strong></div>`).join('')
-    :'<p class="no-schedule">Waqtiyada salaadda maanta kuma jiraan xogta la daabacay.</p>';
-  renderMonth();
-  renderNext();
+const el=id=>document.getElementById(id);
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function monthLabel(k){const [y,m]=k.split("-").map(Number);return `${monthNames[m-1]} ${y}`}
+function parseTime(date,value){const [h,m]=value.split(":").map(Number);const d=new Date(date+"T12:00:00");d.setHours(h,m,0,0);return d}
+fetch("./data.json").then(r=>{if(!r.ok)throw Error("data.json lama helin");return r.json()}).then(data=>{
+ schedule=data.sort((a,b)=>a.date.localeCompare(b.date));
+ const months=[...new Set(schedule.map(x=>x.date.slice(0,7)))];
+ const select=el("monthSelect");select.innerHTML=months.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join("");
+ select.value=months[0]||"";select.addEventListener("change",renderMonth);
+ renderToday();renderMonth();tick();setInterval(tick,1000);
+}).catch(e=>{el("todayGrid").textContent="Jadwalka lama soo dejin karin.";el("countdown").textContent=e.message});
+function renderToday(){
+ const now=new Date(),key=dateKey(now),today=schedule.find(x=>x.date===key);
+ el("todayDate").textContent=new Intl.DateTimeFormat("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ el("clock").textContent=now.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
+ if(!today){el("todayGrid").innerHTML='<div class="loading">Waqtiyada salaadda maanta kuma jiraan jadwalka la daabacay.</div>';return}
+ el("todayGrid").innerHTML=prayerOrder.map(([k,label])=>`<div class="prayer-row" data-prayer="${k}"><span class="prayer-name">${label}</span><strong class="prayer-time">${today.times[k]||"—"}</strong></div>`).join("");
 }
-function renderMonth(){
-  const rows=schedule.filter(x=>x.date.startsWith(selectedMonth));
-  const label=monthLabel(selectedMonth);
-  document.getElementById('monthTitle').textContent=label;
-  document.getElementById('heroMonth').textContent=`${label.toUpperCase()} · NÄSSJÖ, SWEDEN`;
-  document.getElementById('heroDescription').textContent=`Jadwalka rasmiga ah ee bisha ${label}.`;
-  document.getElementById('monthRows').innerHTML=rows.map(x=>`<tr><td>${new Date(x.date+'T12:00:00').toLocaleDateString('sv-SE',{day:'2-digit',month:'short'})}</td>${prayers.map(([k])=>`<td>${x.times[k]||'—'}</td>`).join('')}</tr>`).join('');
-}
-function renderNext(){
-  if(!schedule.length)return;
-  const now=new Date();
-  let next=null;
-  for(const row of schedule){
-    const d=new Date(row.date+'T12:00:00');
-    for(const [key,label] of prayers){
-      const value=row.times?.[key];
-      if(!value)continue;
-      const [hh,mm]=value.split(':').map(Number);
-      const t=new Date(d);t.setHours(hh,mm,0,0);
-      if(t>now){next={label,time:t};break}
-    }
-    if(next)break;
-  }
-  document.getElementById('nextName').textContent=next?next.label:'Jadwalka xiga';
-  if(!next){document.getElementById('nextTime').textContent='—';document.getElementById('countdown').textContent='';return}
-  document.getElementById('nextTime').textContent=next.time.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
-  const ms=next.time-now,h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
-  document.getElementById('countdown').textContent=`Waxaa ka harsan ${h} saac ${m} daqiiqo ${s} ilbiriqsi`;
+function renderMonth(){const key=el("monthSelect").value;const rows=schedule.filter(x=>x.date.startsWith(key));el("monthTitle").textContent=monthLabel(key);el("monthRows").innerHTML=rows.map(x=>`<tr><td>${new Date(x.date+"T12:00:00").toLocaleDateString("sv-SE",{day:"2-digit",month:"short"})}</td>${prayerOrder.map(([k])=>`<td>${x.times[k]||"—"}</td>`).join("")}</tr>`).join("")}
+function tick(){
+ const now=new Date();el("clock").textContent=now.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
+ const today=schedule.find(x=>x.date===dateKey(now));if(!today){el("nextName").textContent="Jadwal maqan";el("nextTime").textContent="—";el("countdown").textContent="";return}
+ let next=null,active=null;
+ for(const [k,label] of prayerOrder){const t=parseTime(today.date,today.times[k]);if(t<=now)active=k;if(!next&&t>now)next={label,time:t}}
+ document.querySelectorAll(".prayer-row").forEach(row=>{const k=row.dataset.prayer;row.classList.toggle("active",k===active);const name=row.querySelector(".prayer-name");name.innerHTML=prayerOrder.find(x=>x[0]===k)[1]+(k===active?'<span class="active-tag">HADDA</span>':"")});
+ if(!next){el("nextName").textContent="Salaadihii maanta way dhammaadeen";el("nextTime").textContent="—";el("countdown").textContent="";return}
+ el("nextName").textContent=next.label;el("nextTime").textContent=next.time.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
+ const ms=next.time-now,h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el("countdown").textContent=`Waxaa ka harsan ${h} saac ${m} daqiiqo ${s} ilbiriqsi`;
 }

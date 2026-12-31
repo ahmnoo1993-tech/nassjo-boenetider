@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="so">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071b17"><meta name="description" content="Jadwalka salaadda ee Nässjö Islamiska Församling.">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css"><title>Nässjö Bönetider</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061713"><meta name="description" content="Jadwalka Adhaanka ee Nässjö Islamiska Församling.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>Nässjö Bönetider</title>
 </head>
 <body>
-  <header class="top"><div class="brand"><div class="mark">☾</div><div><div class="eyebrow">NÄSSJÖ ISLAMISKA FÖRSAMLING</div><h1>Nässjö <span>Bönetider</span></h1></div></div><div class="live"><i></i> Jadwalka salaadda</div></header>
-  <main>
-    <section class="hero"><div class="hero-copy"><p class="eyebrow gold" id="heroMonth">JANAAYO 2027 · NÄSSJÖ, SWEDEN</p><h2>Waqtiga salaadda,<br><em>hagaha maalintaada.</em></h2><p class="muted" id="heroDescription">Jadwalka rasmiga ah ee salaadda.</p></div><div class="next-card"><div class="eyebrow">SALAADDA XIGTA</div><div id="nextName" class="next-name">—</div><div id="nextTime" class="next-time">--:--</div><div id="countdown" class="countdown">Waqtiga ayaa la xisaabinayaa</div></div></section>
-    <section class="today panel"><div class="section-head"><div><div class="eyebrow gold">MAANTA</div><h3 id="todayDate">—</h3></div><div class="today-tag">NÄSSJÖ</div></div><div class="prayer-grid" id="todayGrid"></div></section>
-    <section class="panel timetable"><div class="section-head month-head"><div><div class="eyebrow gold">JADWALKA BILSHA</div><h3 id="monthTitle">Janaayo 2027</h3></div><label class="month-picker-label">Dooro bisha <select id="monthSelect" aria-label="Dooro bisha"></select></label></div><div class="table-wrap"><table><thead><tr><th>Taariikh</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody id="monthRows"></tbody></table></div></section>
-    <footer><span>© 2027 Nässjö Bönetider</span><span>Waxaa loogu talagalay Nässjö Islamiska Församling</span></footer>
-  </main>
-  <script src="app.js"></script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+<header class="top">
+  <div class="brand"><div class="mark">☾</div><div><div class="eyebrow">NÄSSJÖ ISLAMISKA FÖRSAMLING</div><h1>Nässjö <span>Bönetider</span></h1></div></div>
+  <div class="top-right"><div id="clock" class="clock">--:--</div><div id="todayDate" class="date">—</div><div class="live"><i></i> Jadwalka Adhaanka</div></div>
+</header>
+<main>
+<section class="intro"><div><p class="eyebrow gold" id="heroMonth">NÄSSJÖ · JADWALKA SALAADDA</p><h2>Waqtiga salaadda,<br><em>hagaha maalintaada.</em></h2><p class="muted">Shanta salaadood ee maanta iyo salaadda xigta.</p></div></section>
+<section class="dashboard">
+  <div class="panel prayers-panel"><div class="panel-heading"><div><div class="eyebrow gold">MAANTA</div><h3>Waqtiyada Adhaanka</h3></div><span class="pill">NÄSSJÖ</span></div><div id="todayGrid" class="prayer-list"><div class="loading">Jadwalka waa la soo dejinayaa…</div></div></div>
+  <div class="right-column"><div class="next-card"><div class="eyebrow">SALAADDA XIGTA</div><div id="nextName" class="next-name">—</div><div id="nextTime" class="next-time">--:--</div><div id="countdown" class="countdown">Waqtiga ayaa la xisaabinayaa</div></div>
+  <div class="quote-card"><div class="quote-mark">۞</div><p>“Salaaddu waa tiirka diinta.”</p><span>NÄSSJÖ BÖNETIDER</span></div></div>
+</section>
+<details class="month-details"><summary>Fur jadwalka bisha <span>＋</span></summary><section class="panel timetable"><div class="panel-heading month-head"><div><div class="eyebrow gold">JADWALKA BILSHA</div><h3 id="monthTitle">Janaayo 2027</h3></div><label>Dooro bisha <select id="monthSelect" aria-label="Dooro bisha"></select></label></div><div class="table-wrap"><table><thead><tr><th>Taariikh</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody id="monthRows"></tbody></table></div></section></details>
+<footer><span>© 2027 Nässjö Bönetider</span><span>Waxaa loogu talagalay Nässjö Islamiska Församling</span></footer>
+</main>
+<script src="app.js"></script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body></html>

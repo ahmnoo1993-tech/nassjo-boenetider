@@ -1,1 +1,15 @@
-{"name":"Nässjö Bönetider","short_name":"Bönetider","lang":"so","start_url":"./","scope":"./","display":"standalone","background_color":"#071b17","theme_color":"#071b17","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Nässjö Bönetider",
+  "short_name": "Bönetider",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#061713",
+  "theme_color": "#061713",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
