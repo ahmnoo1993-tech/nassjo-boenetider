@@ -1,5 +1,11 @@
 Nässjö Bönetider
 
-Website static ah oo loogu talagalay jadwalka salaadda Nässjö. Xogta ku jirta data.json waxay ka timid CSV-ga jadwalka Janaayo 2027 ee la saxay.
+Website static ah oo loogu talagalay jadwalka salaadda Nässjö.
 
-Si loo cusboonaysiiyo bisha, data.json waa in la beddelaa oo lagu commit-gareeyaa GitHub. GitHub Pages ma laha admin upload gaar ah ama database dhexe.
+Ku darista bil cusub:
+1. U diyaari xogta bisha cusub qaabka data.json: liis maalinle ah oo leh date (YYYY-MM-DD) iyo times (Fajr, Dhuhr, Asr, Maghrib, Isha).
+2. Ku dar maalmaha cusub xogta hore ee data.json; ha tirtirin bilihii hore.
+3. Ku beddel data.json GitHub oo commit garee.
+4. Boggu si toos ah ayuu u soo bandhigayaa doorashada bilaha ku jira xogta.
+
+GitHub Pages waa static hosting: ma jiro admin upload dhexe. Kaliya milkiilaha repository-ga ayaa cusboonaysiinaya data.json.
