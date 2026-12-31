@@ -1,5 +1,5 @@
 
-const C = 'nassjo-dashboard-v4';
+const C = 'nassjo-dashboard-v5';
 
 const F = [
   './',
