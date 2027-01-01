@@ -19,7 +19,8 @@
   padding:11px 17px;
   background:var(--gold);
   color:#10251c;
-  font:700 13px inherit;
+  font-family:inherit;
+  font-size:13px;
   font-weight:750;
   cursor:pointer
 }
