@@ -78,7 +78,7 @@ self.addEventListener('notificationclick', event => {
   event.notification.close();
   const target = new URL(
     event.notification.data && event.notification.data.url || './',
-    self.location.origin
+    self.registration.scope
   ).href;
 
   event.waitUntil((async () => {
