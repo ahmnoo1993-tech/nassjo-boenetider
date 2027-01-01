@@ -1,5 +1,4 @@
-
-const C = 'nassjo-dashboard-v5';
+const C = 'nassjo-dashboard-v6';
 
 const F = [
   './',
@@ -7,7 +6,8 @@ const F = [
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './data.json'
 ];
 
 self.addEventListener('install', event => {
@@ -35,9 +35,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
+  if (event.request.method !== 'GET') return;
+
   if (url.pathname.endsWith('/data.json')) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' })
+      fetch(event.request, { cache: 'no-store' }).catch(() =>
+        caches.match(event.request)
+      )
     );
     return;
   }
@@ -46,4 +50,49 @@ self.addEventListener('fetch', event => {
     caches.match(event.request)
       .then(response => response || fetch(event.request))
   );
+});
+
+// Web Push support: a trusted server must send a push at prayer time.
+self.addEventListener('push', event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+
+  const title = payload.title || 'Waqtiga salaadda';
+  const options = {
+    body: payload.body || 'Waxaa la gaaray waqtiga salaadda.',
+    icon: './icon.svg',
+    badge: './icon.svg',
+    tag: payload.tag || 'nassjo-prayer-time',
+    renotify: true,
+    data: { url: payload.url || './', prayer: payload.prayer || '' }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = new URL(
+    event.notification.data && event.notification.data.url || './',
+    self.location.origin
+  ).href;
+
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({
+      type: 'window',
+      includeUncontrolled: true
+    });
+    for (const client of windows) {
+      if ('focus' in client) {
+        await client.focus();
+        if ('navigate' in client) await client.navigate(target);
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
 });
