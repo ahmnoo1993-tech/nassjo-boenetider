@@ -1,38 +1,157 @@
+
 <!doctype html>
 <html lang="so">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061713"><meta name="description" content="Jadwalka Adhaanka ee Nässjö Islamiska Församling.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20270101-2"><title>Nässjö Bönetider</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061713">
+<meta name="description" content="Jadwalka Adhaanka ee Nässjö Islamiska Församling.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20270101-2">
+<title>Nässjö Bönetider</title>
+
+<!-- OneSignal SDK -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "7a5ab558-7a16-4705-94ef-5d304dc402fc",
+    });
+  });
+</script>
 </head>
+
 <body>
 <header class="top">
-  <div class="brand"><div class="mark">☾</div><div><div class="eyebrow">NÄSSJÖ ISLAMISKA FÖRSAMLING</div><h1>Nässjö <span>Bönetider</span></h1></div></div>
-  <div class="top-right"><div id="clock" class="clock">--:--</div><div id="todayDate" class="date">—</div><div class="live"><i></i> Jadwalka Adhaanka</div></div>
+  <div class="brand">
+    <div class="mark">☾</div>
+    <div>
+      <div class="eyebrow">NÄSSJÖ ISLAMISKA FÖRSAMLING</div>
+      <h1>Nässjö <span>Bönetider</span></h1>
+    </div>
+  </div>
+  <div class="top-right">
+    <div id="clock" class="clock">--:--</div>
+    <div id="todayDate" class="date">—</div>
+    <div class="live"><i></i> Jadwalka Adhaanka</div>
+  </div>
 </header>
+
 <main>
-<section class="intro"><div><p class="eyebrow gold" id="heroMonth">NÄSSJÖ · JADWALKA SALAADDA</p><h2>Waqtiga salaadda,<br><em>hagaha maalintaada.</em></h2><p class="muted">Shanta salaadood ee maanta iyo salaadda xigta.</p></div></section>
-<section class="dashboard">
-  <div class="panel prayers-panel"><div class="panel-heading"><div><div class="eyebrow gold">MAANTA</div><h3>Waqtiyada Adhaanka</h3></div><span class="pill">NÄSSJÖ</span></div><div id="todayGrid" class="prayer-list"><div class="loading">Jadwalka waa la soo dejinayaa…</div></div></div>
-  <div class="right-column"><div class="next-card"><div class="eyebrow">SALAADDA XIGTA</div><div id="nextName" class="next-name">—</div><div id="nextTime" class="next-time">--:--</div><div id="countdown" class="countdown">Waqtiga ayaa la xisaabinayaa</div></div>
-  <div class="quote-card"><div class="quote-mark">۞</div><p>“Salaaddu waa tiirka diinta.”</p><span>NÄSSJÖ BÖNETIDER</span></div></div>
+<section class="intro">
+  <div>
+    <p class="eyebrow gold" id="heroMonth">NÄSSJÖ · JADWALKA SALAADDA</p>
+    <h2>Waqtiga salaadda,<br><em>hagaha maalintaada.</em></h2>
+    <p class="muted">Shanta salaadood ee maanta iyo salaadda xigta.</p>
+  </div>
 </section>
+
+<section class="dashboard">
+  <div class="panel prayers-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow gold">MAANTA</div>
+        <h3>Waqtiyada Adhaanka</h3>
+      </div>
+      <span class="pill">NÄSSJÖ</span>
+    </div>
+    <div id="todayGrid" class="prayer-list">
+      <div class="loading">Jadwalka waa la soo dejinayaa…</div>
+    </div>
+  </div>
+
+  <div class="right-column">
+    <div class="next-card">
+      <div class="eyebrow">SALAADDA XIGTA</div>
+      <div id="nextName" class="next-name">—</div>
+      <div id="nextTime" class="next-time">--:--</div>
+      <div id="countdown" class="countdown">Waqtiga ayaa la xisaabinayaa</div>
+    </div>
+
+    <div class="quote-card">
+      <div class="quote-mark">۞</div>
+      <p>“Salaaddu waa tiirka diinta.”</p>
+      <span>NÄSSJÖ BÖNETIDER</span>
+    </div>
+  </div>
+</section>
+
 <section class="panel notification-panel" aria-labelledby="notificationTitle">
   <div class="panel-heading">
-    <div><div class="eyebrow gold">OGEYSIISYO</div><h3 id="notificationTitle">Ogeysiiska salaadda</h3></div>
+    <div>
+      <div class="eyebrow gold">OGEYSIISYO</div>
+      <h3 id="notificationTitle">Ogeysiiska salaadda</h3>
+    </div>
     <span class="pill">BETA</span>
   </div>
-  <p class="notification-copy">Daar ogeysiisyada si aad u hesho digniin marka waqtiga salaaddu gaaro inta boggu furan yahay.</p>
+
+  <p class="notification-copy">
+    Daar ogeysiisyada si aad u hesho digniin marka waqtiga salaaddu gaaro inta boggu furan yahay.
+  </p>
+
   <div class="notification-actions">
     <button id="enableNotifications" class="notification-button" type="button">Daar ogeysiisyada</button>
     <button id="testNotification" class="notification-button secondary" type="button">Tijaabi ogeysiiska</button>
   </div>
-  <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">Ogeysiisyadu weli ma shaqaynayaan.</p>
-  <p class="notification-note">Ogow: ogeysiiska waqtiga salaadda wuxuu hadda shaqaynayaa marka website-ku furan yahay. Ogeysiis otomaatig ah marka browser-ka la xiro wuxuu u baahan yahay adeeg Push oo server ah, kaas oo aan weli lagu xirin website-kan.</p>
+
+  <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">
+    Ogeysiisyadu weli ma shaqaynayaan.
+  </p>
+
+  <p class="notification-note">
+    Ogow: ogeysiiska waqtiga salaadda wuxuu hadda shaqaynayaa marka website-ku furan yahay. Ogeysiis otomaatig ah marka browser-ka la xiro wuxuu u baahan yahay adeeg Push oo server ah, kaas oo aan weli lagu xirin website-kan.
+  </p>
 </section>
-<details class="month-details"><summary>Fur jadwalka bisha <span>＋</span></summary><section class="panel timetable"><div class="panel-heading month-head"><div><div class="eyebrow gold">JADWALKA BILSHA</div><h3 id="monthTitle">Janaayo 2027</h3></div><label>Dooro bisha <select id="monthSelect" aria-label="Dooro bisha"></select></label></div><div class="table-wrap"><table><thead><tr><th>Taariikh</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody id="monthRows"></tbody></table></div></section></details>
-<footer><span>© 2027 Nässjö Bönetider</span><span>Waxaa loogu talagalay Nässjö Islamiska Församling</span></footer>
+
+<details class="month-details">
+  <summary>Fur jadwalka bisha <span>＋</span></summary>
+  <section class="panel timetable">
+    <div class="panel-heading month-head">
+      <div>
+        <div class="eyebrow gold">JADWALKA BILSHA</div>
+        <h3 id="monthTitle">Janaayo 2027</h3>
+      </div>
+      <label>
+        Dooro bisha
+        <select id="monthSelect" aria-label="Dooro bisha"></select>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Taariikh</th>
+            <th>Fajr</th>
+            <th>Dhuhr</th>
+            <th>Asr</th>
+            <th>Maghrib</th>
+            <th>Isha</th>
+          </tr>
+        </thead>
+        <tbody id="monthRows"></tbody>
+      </table>
+    </div>
+  </section>
+</details>
+
+<footer>
+  <span>© 2027 Nässjö Bönetider</span>
+  <span>Waxaa loogu talagalay Nässjö Islamiska Församling</span>
+</footer>
 </main>
-<script src="app.js?v=20270101-2"></script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));}</script>
-</body></html>
+
+<script src="app.js?v=20270101-2"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'})
+      .then(reg => reg.update())
+      .catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
