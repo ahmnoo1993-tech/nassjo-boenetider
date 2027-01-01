@@ -1,0 +1,27 @@
+name: Schedule prayer notifications
+
+on:
+  schedule:
+    # 00:17 UTC = 01:17 in Sweden during winter, 02:17 during summer.
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prayer-notification-scheduler
+  cancel-in-progress: false
+
+jobs:
+  schedule-prayers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out prayer timetable
+        uses: actions/checkout@v4
+
+      - name: Schedule today's prayer notifications in OneSignal
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          ONESIGNAL_APP_ID: "7a5ab558-7a16-4705-94ef-5d304dc402fc"
+        run: python3 .github/scripts/schedule_prayers.py
