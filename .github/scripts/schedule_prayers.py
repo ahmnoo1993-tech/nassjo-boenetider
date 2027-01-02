@@ -50,7 +50,7 @@ def main():
         payload = {
             "app_id": APP_ID,
             "target_channel": "push",
-            "included_segments": ["Subscribed Users"],
+            "included_segments": ["Total Users"],
             "headings": {"en": f"{label} – Nässjö Bönetider"},
             "contents": {
                 "en": f"It's time for {label} prayer in Nässjö.",
